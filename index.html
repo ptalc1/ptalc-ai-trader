@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>PTALC AI TRADER</title>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{--bg:#090d18;--panel:#111827;--panel2:#0d1422;--line:#253147;--muted:#8b9ab2;--text:#edf3ff;--green:#22c55e;--red:#f87171;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#14233c 0,transparent 32%),var(--bg);color:var(--text);font:14px Inter,system-ui,Arial,sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:#090d18dd;position:sticky;top:0;z-index:5}
+.brand{font-weight:850;letter-spacing:1px;font-size:18px}.brand span{color:#60a5fa}.status{color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}
+main{max-width:1440px;margin:auto;padding:26px 4% 50px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:20px}.intro h1{margin:0 0 7px;font-size:27px}.intro p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:18px}.panel{background:linear-gradient(145deg,#121b2b,#0e1523);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.controls{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:15px}
+label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
+select,input,button{width:100%;border:1px solid #30405b;border-radius:9px;padding:11px 12px;background:#0a1220;color:var(--text);font:inherit;outline:none}
+button{background:#2563eb;border-color:#2563eb;font-weight:700;cursor:pointer}button.secondary{background:#172338;border-color:#30405b}button:disabled{opacity:.5;cursor:not-allowed}
+.assetline{display:flex;justify-content:space-between;align-items:center;margin:7px 0 12px}.asset{font-size:18px;font-weight:750}.price{font-size:22px;font-weight:750}.muted{color:var(--muted)}#chart{height:370px;width:100%}.chartfoot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:9px;gap:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}.metric{background:#0b1422;border:1px solid var(--line);border-radius:10px;padding:12px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:17px;margin-top:6px}
+.signal{text-align:center;padding:17px;border-radius:12px;background:#0b1422;border:1px solid var(--line);margin-bottom:13px}.signal h2{font-size:34px;margin:5px 0}.signal .direction{font-weight:850}.up{color:var(--green)}.down{color:var(--red)}.neutral{color:#fbbf24}
+.signalgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.signalgrid div{background:#0b1422;border:1px solid var(--line);padding:12px;border-radius:10px}.signalgrid small{display:block;color:var(--muted);margin-bottom:6px}.signalgrid b{font-size:16px}
+.note{font-size:12px;line-height:1.55;color:var(--muted);margin-top:15px}.warning{border-left:3px solid #f59e0b;padding:10px 12px;background:#211b10;color:#e9d4a6;border-radius:5px;font-size:12px;line-height:1.5;margin-top:13px}
+.history{margin-top:18px}.history h3{margin:0 0 12px}.history table{width:100%;border-collapse:collapse;font-size:12px}.history th,.history td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}.history th{color:var(--muted);font-weight:500}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.intro{align-items:start;flex-direction:column}}
+@media(max-width:520px){main{padding:20px 4%}.controls{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr 1fr}.metric{padding:9px}.metric strong{font-size:14px}#chart{height:300px}.intro h1{font-size:23px}}
+</style></head>
+<body>
+<header><div class="brand">PTALC <span>AI TRADER</span></div><div class="status"><i class="dot"></i><span id="connection">Ready</span></div></header>
+<main>
+<section class="intro"><div><h1>Market analysis dashboard</h1><p>Market data, technical indicators and transparent signal logic.</p></div><div class="status">Version 1.0 · Research mode</div></section>
+<section class="panel">
+<div class="controls">
+ <div><label for="platform">Trading platform</label><select id="platform"><option>Pocket Option</option><option>Quotex</option><option>IQ Option</option><option>Binance</option><option>Other</option></select></div>
+ <div><label for="asset">Market / asset</label><select id="asset"><option value="BTCUSDT">BTC/USDT</option><option value="ETHUSDT">ETH/USDT</option><option value="BNBUSDT">BNB/USDT</option><option value="SOLUSDT">SOL/USDT</option><option value="XRPUSDT">XRP/USDT</option></select></div>
+ <div><label for="interval">Chart timeframe</label><select id="interval"><option value="1m">1 minute</option><option value="5m">5 minutes</option><option value="15m">15 minutes</option><option value="1h">1 hour</option><option value="4h">4 hours</option></select></div>
+ <button id="scan">Analyse market</button>
+</div>
+<div class="assetline"><div><div class="asset" id="assetName">BTC/USDT</div><div class="muted" id="marketSource">Source: Binance public market data</div></div><div class="price" id="lastPrice">—</div></div>
+<div id="chart"></div><div class="chartfoot"><span id="chartState">Waiting for market data…</span><span>Times shown in your browser's local timezone</span></div>
+<div class="metrics">
+ <div class="metric"><small>RSI (14)</small><strong id="rsi">—</strong></div>
+ <div class="metric"><small>EMA (9 / 21)</small><strong id="ema">—</strong></div>
+ <div class="metric"><small>MACD</small><strong id="macd">—</strong></div>
+</div>
+</section>
+<div class="layout" style="margin-top:18px">
+<section class="panel">
+<h3 style="margin:0 0 14px">Signal assessment</h3>
+<div class="signal"><div class="muted">CURRENT MODEL OUTPUT</div><h2 id="direction" class="neutral">WAIT</h2><div id="reason" class="muted">Load market data to calculate indicators.</div></div>
+<div class="signalgrid">
+ <div><small>Suggested expiry window</small><b id="expiry">—</b></div>
+ <div><small>Indicator agreement</small><b id="agreement">—</b></div>
+ <div><small>Trend assessment</small><b id="trend">—</b></div>
+ <div><small>Signal quality</small><b id="quality">—</b></div>
+</div>
+<div class="warning"><b>Risk notice:</b> This is an experimental technical-analysis aid, not a reliable forecast or financial advice. It does not execute trades. A directional score is not a probability of winning.</div>
+</section>
+<aside class="panel">
+<h3 style="margin:0 0 12px">Market scanner</h3>
+<p class="muted" style="font-size:12px;line-height:1.5">Scan the supported crypto symbols below. The scanner uses public Binance spot candles, not a broker's proprietary quote feed.</p>
+<div id="scanList" class="muted">No scan performed yet.</div>
+<button id="scanAll" class="secondary" style="margin-top:14px">Scan supported markets</button>
+<p class="note">Automatic refresh is not enabled in this starter version. Use Analyse market or Scan supported markets to request fresh candles.</p>
+</aside>
+</div>
+<section class="panel history">
+<h3>Signal history</h3><div class="muted" id="historyEmpty">No analysis recorded in this session.</div>
+<table id="historyTable" hidden><thead><tr><th>Time</th><th>Asset</th><th>Signal</th><th>RSI</th><th>Agreement</th></tr></thead><tbody id="historyBody"></tbody></table>
+</section>
+</main><footer>PTALC AI TRADER · Market analysis only · No guaranteed outcomes</footer>
+<script>
+const $=id=>document.getElementById(id);
+let chart,candleSeries,history=[];
+const symbols=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT'];
+function initChart(){
+ if(!window.LightweightCharts){$('chartState').textContent='Chart library failed to load. Check your connection.';return;}
+ chart=LightweightCharts.createChart($('chart'),{layout:{background:{color:'#0e1523'},textColor:'#8b9ab2'},grid:{vertLines:{color:'#1c2a3e'},horzLines:{color:'#1c2a3e'}},rightPriceScale:{borderColor:'#253147'},timeScale:{borderColor:'#253147',timeVisible:true},crosshair:{mode:0}});
+ candleSeries=chart.addCandlestickSeries({upColor:'#22c55e',downColor:'#f87171',borderUpColor:'#22c55e',borderDownColor:'#f87171',wickUpColor:'#22c55e',wickDownColor:'#f87171'});
+ new ResizeObserver(()=>chart.applyOptions({width:$('chart').clientWidth})).observe($('chart'));
+}
+function ema(values,period){let k=2/(period+1),out=[];values.forEach((v,i)=>out.push(i? v*k+out[i-1]*(1-k):v));return out;}
+function rsi(values,p=14){if(values.length<=p)return null;let gains=0,losses=0;for(let i=values.length-p;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d;}if(losses===0)return 100;let rs=(gains/p)/(losses/p);return 100-100/(1+rs);}
+function analyse(candles){
+ const closes=candles.map(c=>c.close),fast=ema(closes,9),slow=ema(closes,21),r=rsi(closes);
+ const macdLine=ema(closes,12).map((v,i)=>v-ema(closes,26)[i]);
+ const m=macdLine.at(-1),prev=macdLine.at(-2);
+ const last=closes.at(-1),prevClose=closes.at(-2);
+ let votes=0,notes=[];
+ if(fast.at(-1)>slow.at(-1)){votes++;notes.push('EMA bullish')}else{votes--;notes.push('EMA bearish')}
+ if(m>0){votes++;notes.push('MACD positive')}else{votes--;notes.push('MACD negative')}
+ if(r!==null){if(r>50&&r<70)votes++;else if(r<50&&r>30)votes--;else notes.push('RSI extreme/neutral')}
+ if(last>prevClose)votes+=0.5;else votes-=0.5;
+ let dir=votes>=2?'UP':votes<=-2?'DOWN':'WAIT';
+ let agreement=Math.round(Math.abs(votes)/3.5*100);
+ let trend=fast.at(-1)>slow.at(-1)?'Bullish':'Bearish';
+ let quality=dir==='WAIT'?'Mixed':agreement>=70?'Stronger alignment':'Weak alignment';
+ let interval=$('interval').value,expiry=interval==='1m'?'1–2 candles':interval==='5m'?'1–2 candles':interval==='15m'?'1–2 candles':'Not suitable for short expiry';
+ return {dir,agreement,trend,quality,rsi:r,emaFast:fast.at(-1),emaSlow:slow.at(-1),macd:m,expiry,notes:notes.join(' · ')};
+}
+async function fetchCandles(symbol,interval){
+ const url=`https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}&limit=150`;
+ const response=await fetch(url);if(!response.ok)throw new Error(`Market data request failed (${response.status})`);
+ const raw=await response.json();
+ return raw.map(k=>({time:Math.floor(k[0]/1000),open:+k[1],high:+k[2],low:+k[3],close:+k[4]}));
+}
+function renderSignal(result,symbol){
+ $('direction').textContent=result.dir;$('direction').className=result.dir==='UP'?'up':result.dir==='DOWN'?'down':'neutral';
+ $('reason').textContent=result.notes;$('expiry').textContent=result.expiry;$('agreement').textContent=result.agreement+'% directional score';
+ $('trend').textContent=result.trend;$('quality').textContent=result.quality;
+ $('rsi').textContent=result.rsi===null?'—':result.rsi.toFixed(1);
+ $('ema').textContent=result.emaFast.toFixed(2)+' / '+result.emaSlow.toFixed(2);
+ $('macd').textContent=result.macd.toFixed(4);
+ history.unshift({time:new Date().toLocaleTimeString(),asset:symbol,dir:result.dir,rsi:result.rsi===null?'—':result.rsi.toFixed(1),agreement:result.agreement+'%'});
+ history=history.slice(0,12);$('historyEmpty').hidden=true;$('historyTable').hidden=false;
+ $('historyBody').innerHTML=history.map(h=>`<tr><td>${h.time}</td><td>${h.asset}</td><td>${h.dir}</td><td>${h.rsi}</td><td>${h.agreement}</td></tr>`).join('');
+}
+async function analyseSelected(){
+ const platform=$('platform').value,symbol=$('asset').value,interval=$('interval').value;
+ $('connection').textContent='Fetching data…';$('scan').disabled=true;
+ try{
+  if(platform==='Pocket Option'||platform==='Quotex'||platform==='IQ Option'||platform==='Other'){
+   $('marketSource').textContent='Broker feed not connected · showing external reference data only';
+   $('chartState').textContent='This platform requires its own permitted quote feed. Select Binance to load live public crypto reference candles.';
+   $('direction').textContent='NO DATA';$('direction').className='neutral';$('reason').textContent='No broker-specific price feed is connected, so no signal is generated.';
+   $('lastPrice').textContent='—';return;
+  }
+  const candles=await fetchCandles(symbol,interval);if(!candles.length)throw new Error('No candles returned');
+  candleSeries.setData(candles);chart.timeScale().fitContent();
+  const result=analyse(candles);renderSignal(result,symbol);
+  $('assetName').textContent=symbol.replace('USDT','/USDT');$('lastPrice').textContent=candles.at(-1).close.toLocaleString(undefined,{maximumFractionDigits:5});
+  $('marketSource').textContent='Source: Binance public spot market data';$('chartState').textContent=`Loaded ${candles.length} candles · Last candle ${new Date(candles.at(-1).time*1000).toLocaleString()}`;
+  $('connection').textContent='Data loaded';
+ }catch(e){$('chartState').textContent=e.message;$('connection').textContent='Data unavailable';}
+ finally{$('scan').disabled=false;}
+}
+async function scanAll(){
+ $('scanAll').disabled=true;$('scanList').textContent='Scanning…';const results=[];
+ for(const symbol of symbols){try{const c=await fetchCandles(symbol,$('interval').value);const a=analyse(c);results.push({symbol,...a});}catch(e){results.push({symbol,error:e.message});}}
+ $('scanList').innerHTML=results.map(r=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #253147"><b>${r.symbol}</b><span class="${r.dir==='UP'?'up':r.dir==='DOWN'?'down':'neutral'}">${r.error?'Unavailable':r.dir+' · '+r.agreement+'%'}</span></div>`).join('');
+ $('scanAll').disabled=false;
+}
+$('scan').addEventListener('click',analyseSelected);$('scanAll').addEventListener('click',scanAll);
+$('asset').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected()});
+$('interval').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected()});
+$('platform').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected();else{$('chartState').textContent='Select Binance for public reference candles. Broker-specific feeds are not connected.';$('direction').textContent='NO DATA';$('direction').className='neutral';}});
+initChart();analyseSelected();
+</script></body></html>
