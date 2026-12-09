@@ -7,8 +7,30 @@
 <style>
 :root{--bg:#090d18;--panel:#111827;--panel2:#0d1422;--line:#253147;--muted:#8b9ab2;--text:#edf3ff;--green:#22c55e;--red:#f87171;--blue:#60a5fa}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#14233c 0,transparent 32%),var(--bg);color:var(--text);font:14px Inter,system-ui,Arial,sans-serif}
-header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:#090d18dd;position:sticky;top:0;z-index:10}
-.brand{font-weight:850;letter-spacing:1px;font-size:18px}.brand span{color:#60a5fa}.status{color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}
+header{min-height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:8px 4%;background:#090d18ee;position:sticky;top:0;z-index:10;gap:12px}
+.brandwrap{display:flex;align-items:center;gap:12px}
+.sitelogo{width:54px;height:54px;border-radius:50%;object-fit:cover;border:1.5px solid #2b3c58;background:#050811;flex-shrink:0;box-shadow:0 0 14px rgba(34,197,94,.2)}
+.brand{font-weight:850;letter-spacing:1px;font-size:18px}.brand span{color:#60a5fa}
+.header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status{color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px}
+.role-pill{padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(96,165,250,.16);color:#93c5fd;border:1px solid rgba(96,165,250,.35)}
+.role-pill.admin{background:rgba(34,197,94,.16);color:#4ade80;border-color:rgba(34,197,94,.4)}
+.logout-btn{width:auto;padding:7px 12px;font-size:12px;background:#172338;border:1px solid #30405b}
+
+/* Auth Screen */
+.auth-wrap{min-height:calc(100vh - 130px);display:flex;align-items:center;justify-content:center;padding:28px 4%}
+.auth-card{width:100%;max-width:410px;background:linear-gradient(145deg,#121b2b,#0e1523);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.auth-head{text-align:center;margin-bottom:18px}
+.auth-head img{width:82px;height:82px;border-radius:50%;object-fit:cover;border:2px solid #2b3c58;margin-bottom:10px;box-shadow:0 0 18px rgba(34,197,94,.25)}
+.auth-head h2{margin:0 0 5px;font-size:21px}
+.auth-head p{margin:0;color:var(--muted);font-size:12.5px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#0a1220;padding:5px;border-radius:10px;border:1px solid var(--line);margin-bottom:16px}
+.auth-tabs button{background:transparent;border:none;padding:9px;font-size:13px;color:var(--muted);border-radius:7px}
+.auth-tabs button.active{background:#2563eb;color:#fff}
+.auth-field{margin-bottom:13px}
+.auth-msg{min-height:18px;font-size:12px;margin:8px 0 12px;text-align:center}
+.auth-msg.err{color:var(--red)}.auth-msg.ok{color:var(--green)}
+
 main{max-width:1440px;margin:auto;padding:26px 4% 50px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:20px}.intro h1{margin:0 0 7px;font-size:27px}.intro p{margin:0;color:var(--muted)}
 .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr);gap:18px}.panel{background:linear-gradient(145deg,#121b2b,#0e1523);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.controls{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
 label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:7px}
@@ -37,13 +59,66 @@ button{background:#2563eb;border-color:#2563eb;font-weight:700;cursor:pointer}bu
 .note{font-size:12px;line-height:1.55;color:var(--muted);margin-top:15px}.warning{border-left:3px solid #f59e0b;padding:10px 12px;background:#211b10;color:#e9d4a6;border-radius:5px;font-size:12px;line-height:1.5;margin-top:13px}
 .history{margin-top:18px}.history h3{margin:0 0 12px}.history table{width:100%;border-collapse:collapse;font-size:12px}.history th,.history td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}.history th{color:var(--muted);font-weight:500}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+[hidden]{display:none !important}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.intro{align-items:start;flex-direction:column}}
 @media(max-width:520px){main{padding:20px 4%}.controls{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr 1fr}.metric{padding:9px}.metric strong{font-size:13px}.chartbox{height:300px}.intro h1{font-size:23px}.weightgrid{grid-template-columns:1fr}}
 </style></head>
 <body>
-<header><div class="brand">PTALC <span>AI TRADER</span></div><div class="status"><i class="dot"></i><span id="connection">Ready</span></div></header>
-<main>
-<section class="intro"><div><h1>Market analysis dashboard</h1><p>Market data, technical indicators, drawings and higher-probability side selection.</p></div><div class="status">Version 1.3 · Research mode</div></section>
+<header>
+ <div class="brandwrap">
+  <img src="logo.png" alt="PTALC AI Trader Logo" class="sitelogo" onerror="this.style.display='none'">
+  <div class="brand">PTALC <span>AI TRADER</span></div>
+ </div>
+ <div class="header-right">
+  <span id="roleBadge" class="role-pill" hidden>MEMBER</span>
+  <div class="status"><i class="dot"></i><span id="connection">Sign in required</span></div>
+  <button id="logoutBtn" class="logout-btn" hidden>Logout</button>
+ </div>
+</header>
+
+<section id="authSection" class="auth-wrap">
+ <div class="auth-card">
+  <div class="auth-head">
+   <img src="logo.png" alt="PTALC AI Trader Badge" onerror="this.style.display='none'">
+   <h2 id="authTitle">Sign in to PTALC</h2>
+   <p id="authSubtitle">Enter your email or phone number and 4-digit PIN.</p>
+  </div>
+
+  <div class="auth-tabs">
+   <button type="button" id="tabLogin" class="active">Login</button>
+   <button type="button" id="tabRegister">Register</button>
+  </div>
+
+  <form id="authForm" autocomplete="off">
+   <div id="registerExtra" hidden>
+    <div class="auth-field">
+     <label for="regEmail">Email address (optional if phone entered)</label>
+     <input id="regEmail" type="email" placeholder="you@example.com">
+    </div>
+    <div class="auth-field">
+     <label for="regPhone">Phone number (optional if email entered)</label>
+     <input id="regPhone" type="tel" placeholder="07XXXXXXXX">
+    </div>
+   </div>
+
+   <div id="loginIdentifierWrap" class="auth-field">
+    <label for="loginId">Email address or phone number</label>
+    <input id="loginId" type="text" placeholder="Email or phone number">
+   </div>
+
+   <div class="auth-field">
+    <label for="pinInput">Numeric password (max 4 digits)</label>
+    <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="••••" required>
+   </div>
+
+   <div id="authMsg" class="auth-msg"></div>
+   <button type="submit" id="authSubmit">Sign In</button>
+  </form>
+ </div>
+</section>
+
+<main id="appMain" hidden>
+<section class="intro"><div><h1>Market analysis dashboard</h1><p>Market data, technical indicators, drawings and higher-probability side selection.</p></div><div class="status" id="versionTag">Version 1.4 · Research mode</div></section>
 <section class="panel">
 <div class="controls">
  <div><label for="platform">Trading platform</label><select id="platform"><option>Pocket Option</option><option>Quotex</option><option>IQ Option</option><option selected>Binance</option><option>Other</option></select></div>
@@ -137,6 +212,162 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 </main><footer>PTALC AI TRADER · Market analysis only · No guaranteed outcomes</footer>
 <script>
 const $=id=>document.getElementById(id);
+
+// ---------- Authentication & Admin Gate ----------
+const USERS_KEY='ptalc_users_v1';
+const SESSION_KEY='ptalc_session_v1';
+const ADMIN_ID_HASHES=new Set([
+ '4f887d4bf9d96e3b97f9c1586a2f59f968107e3b3f0c201552437282b86d178b',
+ '1c618a2f7f37758101c109359337451b1a61e4bc0b4437a610b61c176a6cfca6',
+ '80107006d7041c2440f6c10e10c5403284b5f5c6908d3795e0a250d2666e118d',
+ 'c07c27c1b30743c44b89d000f4a626973c029273580c0d3995466d6d04d658a4'
+]);
+const ADMIN_PIN_HASH='7116859150a512a022b8e04e3229e6507d678f5c7b2025216f49e8a9c5a9b574';
+
+let authMode='login';
+let chartInitialized=false;
+
+function normalizeId(val){
+ const v=String(val||'').trim().toLowerCase();
+ if(v.includes('@'))return v;
+ return v.replace(/[\s\-()+]/g,'');
+}
+
+async function sha256Hex(str){
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+ return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+// Enforce numbers-only (max 4 digits) on PIN input
+$('pinInput').addEventListener('input',function(){
+ this.value=this.value.replace(/\D/g,'').slice(0,4);
+});
+
+function setAuthMode(mode){
+ authMode=mode;
+ $('tabLogin').classList.toggle('active',mode==='login');
+ $('tabRegister').classList.toggle('active',mode==='register');
+ $('registerExtra').hidden=mode!=='register';
+ $('loginIdentifierWrap').hidden=mode==='register';
+ $('authTitle').textContent=mode==='login'?'Sign in to PTALC':'Create PTALC Account';
+ $('authSubtitle').textContent=mode==='login'
+  ?'Enter your email or phone number and 4-digit PIN.'
+  :'Register with email, phone number, or both + a 4-digit numeric PIN.';
+ $('authSubmit').textContent=mode==='login'?'Sign In':'Create Account';
+ $('authMsg').textContent='';
+ $('authMsg').className='auth-msg';
+}
+
+$('tabLogin').addEventListener('click',()=>setAuthMode('login'));
+$('tabRegister').addEventListener('click',()=>setAuthMode('register'));
+
+function showAuthMessage(text,isError=true){
+ $('authMsg').textContent=text;
+ $('authMsg').className='auth-msg '+(isError?'err':'ok');
+}
+
+function enterDashboard(session){
+ $('authSection').hidden=true;
+ $('appMain').hidden=false;
+ $('logoutBtn').hidden=false;
+ $('roleBadge').hidden=false;
+ $('roleBadge').textContent=session.role==='admin'?'ADMIN':'MEMBER';
+ $('roleBadge').classList.toggle('admin',session.role==='admin');
+ $('connection').textContent=session.role==='admin'?'Admin session active':'Authenticated';
+ if(session.role==='admin'){
+  const count=JSON.parse(localStorage.getItem(USERS_KEY)||'[]').length;
+  $('versionTag').textContent=`Version 1.4 · Admin Mode (${count} registered users)`;
+ }else{
+  $('versionTag').textContent='Version 1.4 · Research mode';
+ }
+ if(!chartInitialized){
+  initChart();
+  chartInitialized=true;
+  analyseSelected();
+ }
+}
+
+$('logoutBtn').addEventListener('click',()=>{
+ localStorage.removeItem(SESSION_KEY);
+ $('appMain').hidden=true;
+ $('authSection').hidden=false;
+ $('logoutBtn').hidden=true;
+ $('roleBadge').hidden=true;
+ $('connection').textContent='Sign in required';
+ $('pinInput').value='';
+ showAuthMessage('You have been logged out.',false);
+});
+
+$('authForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const pin=$('pinInput').value.replace(/\D/g,'').slice(0,4);
+ if(!/^\d{1,4}$/.test(pin)){
+  showAuthMessage('Password must be numbers only (1 to 4 digits).');
+  return;
+ }
+
+ if(authMode==='register'){
+  const email=normalizeId($('regEmail').value);
+  const phone=normalizeId($('regPhone').value);
+  if(!email&&!phone){
+   showAuthMessage('Enter an email address, a phone number, or both.');
+   return;
+  }
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+   showAuthMessage('Please enter a valid email address.');
+   return;
+  }
+  if(phone&&!/^\d{7,15}$/.test(phone)){
+   showAuthMessage('Please enter a valid phone number (7–15 digits).');
+   return;
+  }
+  const emailHash=email?await sha256Hex(email):'';
+  const phoneHash=phone?await sha256Hex(phone):'';
+  if(ADMIN_ID_HASHES.has(emailHash)||ADMIN_ID_HASHES.has(phoneHash)){
+   showAuthMessage('This account is already reserved.');
+   return;
+  }
+  const users=JSON.parse(localStorage.getItem(USERS_KEY)||'[]');
+  const exists=users.some(u=>(email&&u.email===email)||(phone&&u.phone===phone));
+  if(exists){
+   showAuthMessage('An account with that email or phone already exists.');
+   return;
+  }
+  const pinHash=await sha256Hex(pin);
+  users.push({email,phone,pinHash,createdAt:Date.now()});
+  localStorage.setItem(USERS_KEY,JSON.stringify(users));
+  localStorage.setItem(SESSION_KEY,JSON.stringify({role:'user',ts:Date.now()}));
+  enterDashboard({role:'user'});
+  return;
+ }
+
+ // Login flow
+ const rawId=$('loginId').value;
+ const id=normalizeId(rawId);
+ if(!id){
+  showAuthMessage('Enter your email address or phone number.');
+  return;
+ }
+ const idHash=await sha256Hex(id);
+ const pinHash=await sha256Hex(pin);
+
+ if(ADMIN_ID_HASHES.has(idHash)&&pinHash===ADMIN_PIN_HASH){
+  localStorage.setItem(SESSION_KEY,JSON.stringify({role:'admin',ts:Date.now()}));
+  enterDashboard({role:'admin'});
+  return;
+ }
+
+ const users=JSON.parse(localStorage.getItem(USERS_KEY)||'[]');
+ const matched=users.find(u=>((u.email&&u.email===id)||(u.phone&&u.phone===id))&&u.pinHash===pinHash);
+ if(matched){
+  localStorage.setItem(SESSION_KEY,JSON.stringify({role:'user',ts:Date.now()}));
+  enterDashboard({role:'user'});
+ }else{
+  showAuthMessage('Invalid credentials. Check your email/phone and 4-digit PIN.');
+ }
+});
+
+// ---------- Trading Dashboard Logic ----------
 let chart,candleSeries,ema9Series,ema21Series,ema50Series,bbUpperSeries,bbMidSeries,bbLowerSeries;
 let history=[],lastCandles=[];
 const symbols=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT'];
@@ -289,6 +520,7 @@ function chartPointToPixel(pt){
 }
 
 function renderDrawings(){
+ if(!candleSeries)return;
  ctx.clearRect(0,0,canvas.width,canvas.height);
  const list=draftDrawing?[...drawings,draftDrawing]:drawings;
  $('drawCount').textContent=`Drawings: ${drawings.length}`;
@@ -598,5 +830,10 @@ $('scan').addEventListener('click',analyseSelected);$('scanAll').addEventListene
 $('asset').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected()});
 $('interval').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected()});
 $('platform').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected();else{$('chartState').textContent='Select Binance for live public candles, or paste CSV / load Sample OTC feed on the right.';$('direction').textContent='NO DATA';$('direction').className='neutral';}});
-initChart();analyseSelected();
+
+// Restore existing session if already signed in
+const existingSession=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+if(existingSession&&existingSession.role){
+ enterDashboard(existingSession);
+}
 </script></body></html>
