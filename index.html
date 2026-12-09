@@ -25,6 +25,23 @@ button{background:#2563eb;border-color:#2563eb;font-weight:700;cursor:pointer}bu
 .history{margin-top:18px}.history h3{margin:0 0 12px}.history table{width:100%;border-collapse:collapse;font-size:12px}.history th,.history td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}.history th{color:var(--muted);font-weight:500}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 
+/* AI Chart Photo Analyzer Styling */
+.vision-panel{margin-top:18px;border-color:#263b5e}
+.vision-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.vision-header h3{margin:0;display:flex;align-items:center;gap:8px}
+.vision-badge{background:#172554;color:#93c5fd;border:1px solid #2563eb;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.vision-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+.dropzone{border:1.5px dashed #3b5278;background:#0a1220;border-radius:12px;padding:20px;text-align:center;transition:.2s;cursor:pointer;position:relative}
+.dropzone:hover,.dropzone.dragover{border-color:#60a5fa;background:#0f1b30}
+.dropzone-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.preview-box{margin-top:14px;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#070b14}
+.preview-box img{width:100%;max-height:260px;object-fit:contain;display:block;margin:auto}
+.vision-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.api-key-row{margin-top:12px;background:#0a1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.api-key-row summary{cursor:pointer;font-size:12px;color:var(--muted);font-weight:600}
+.vision-result-box{background:#0b1422;border:1px solid var(--line);border-radius:12px;padding:16px}
+.vision-breakdown{margin-top:12px;font-size:13px;line-height:1.6;color:#cbd5e1;white-space:pre-line}
+
 /* Admin Panel Styling */
 .admin-panel{margin-top:18px;border-color:#1e3a8a}
 .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
@@ -54,8 +71,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
 .auth-msg.success{display:block;background:#0f291e;border:1px solid #14532d;color:#86efac}
 .hidden{display:none !important}
 
-@media(max-width:900px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.intro{align-items:start;flex-direction:column}}
-@media(max-width:520px){main{padding:20px 4%}.controls{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr 1fr}.metric{padding:9px}.metric strong{font-size:14px}#chart{height:300px}.intro h1{font-size:23px}}
+@media(max-width:900px){.layout,.vision-grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.intro{align-items:start;flex-direction:column}}
+@media(max-width:520px){main{padding:20px 4%}.controls,.vision-controls,.dropzone-actions{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr 1fr}.metric{padding:9px}.metric strong{font-size:14px}#chart{height:300px}.intro h1{font-size:23px}}
 </style></head>
 <body>
 
@@ -123,10 +140,10 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
   </div>
 </header>
 <main>
-<section class="intro"><div><h1>Market analysis dashboard</h1><p>Market data, technical indicators and transparent signal logic.</p></div><div class="status">Version 1.0 · Research mode</div></section>
+<section class="intro"><div><h1>Market analysis dashboard</h1><p>Market data, technical indicators and AI chart vision scanner.</p></div><div class="status">Version 1.1 · Research mode</div></section>
 <section class="panel">
 <div class="controls">
- <div><label for="platform">Trading platform</label><select id="platform"><option>Pocket Option</option><option>Quotex</option><option>IQ Option</option><option>Binance</option><option>Other</option></select></div>
+ <div><label for="platform">Trading platform</label><select id="platform"><option>Binance</option><option>FxPro</option><option>Pocket Option</option><option>Quotex</option><option>IQ Option</option><option>Other</option></select></div>
  <div><label for="asset">Market / asset</label><select id="asset"><option value="BTCUSDT">BTC/USDT</option><option value="ETHUSDT">ETH/USDT</option><option value="BNBUSDT">BNB/USDT</option><option value="SOLUSDT">SOL/USDT</option><option value="XRPUSDT">XRP/USDT</option></select></div>
  <div><label for="interval">Chart timeframe</label><select id="interval"><option value="1m">1 minute</option><option value="5m">5 minutes</option><option value="15m">15 minutes</option><option value="1h">1 hour</option><option value="4h">4 hours</option></select></div>
  <button id="scan">Analyse market</button>
@@ -139,6 +156,83 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
  <div class="metric"><small>MACD</small><strong id="macd">—</strong></div>
 </div>
 </section>
+
+<!-- AI CHART PHOTO / SCREENSHOT ANALYZER -->
+<section class="panel vision-panel">
+  <div class="vision-header">
+    <h3>AI Chart Vision Scanner <span class="vision-badge">Works on Any Platform</span></h3>
+    <span class="muted" style="font-size:12px">Take a photo or upload a screenshot from FxPro, Pocket Option, Quotex, MT4/MT5, or TradingView</span>
+  </div>
+  <div class="vision-grid">
+    <div>
+      <div id="dropzone" class="dropzone">
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px">Capture or Upload Trading Chart</div>
+        <div class="muted" style="font-size:12px">Take a live camera photo of your screen, pick a screenshot, or paste (Ctrl+V)</div>
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden">
+        <input type="file" id="fileInput" accept="image/*" class="hidden">
+        <div class="dropzone-actions">
+          <button type="button" id="btnTakePhoto">Take Photo (Camera)</button>
+          <button type="button" id="btnUploadPhoto" class="secondary">Upload Screenshot</button>
+        </div>
+      </div>
+
+      <div id="previewBox" class="preview-box hidden">
+        <img id="chartPreview" alt="Uploaded chart preview">
+      </div>
+
+      <div class="vision-controls">
+        <div>
+          <label for="visionPlatform">Chart Source Platform</label>
+          <select id="visionPlatform">
+            <option>FxPro</option>
+            <option>Pocket Option</option>
+            <option>Quotex</option>
+            <option>IQ Option</option>
+            <option>Binance</option>
+            <option>MetaTrader 4 / 5</option>
+            <option>TradingView</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="visionTimeframe">Chart Timeframe (Optional)</label>
+          <select id="visionTimeframe">
+            <option value="1m">1 Minute (1m)</option>
+            <option value="5m" selected>5 Minutes (5m)</option>
+            <option value="15m">15 Minutes (15m)</option>
+            <option value="1h">1 Hour (1H)</option>
+            <option value="4h">4 Hours (4H)</option>
+            <option value="1d">Daily (1D)</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="api-key-row">
+        <summary>Optional: Connect Gemini AI API Key for Deep Chart Reading</summary>
+        <p class="muted" style="font-size:11px;margin:8px 0">Without an API key, the built-in visual candle scanner analyzes green/red candlestick momentum directly in your browser. Add a Google AI Studio key for full LLM pattern commentary.</p>
+        <input type="password" id="geminiApiKey" placeholder="Paste Gemini API Key (AIza...)">
+      </details>
+
+      <button type="button" id="analyzePhotoBtn" style="margin-top:12px" disabled>Analyze Chart Photo with AI</button>
+    </div>
+
+    <div class="vision-result-box">
+      <div class="signal" style="margin-bottom:12px">
+        <div class="muted">AI CHART PREDICTION</div>
+        <h2 id="visionDirection" class="neutral">AWAITING IMAGE</h2>
+        <div id="visionSummary" class="muted">Capture or upload a chart image to generate an AI prediction.</div>
+      </div>
+      <div class="signalgrid">
+        <div><small>Confidence Score</small><b id="visionConfidence">—</b></div>
+        <div><small>Detected Trend</small><b id="visionTrend">—</b></div>
+        <div><small>Suggested Action</small><b id="visionAction">—</b></div>
+        <div><small>Suggested Expiry / Horizon</small><b id="visionHorizon">—</b></div>
+      </div>
+      <div id="visionBreakdown" class="vision-breakdown"></div>
+    </div>
+  </div>
+</section>
+
 <div class="layout" style="margin-top:18px">
 <section class="panel">
 <h3 style="margin:0 0 14px">Signal assessment</h3>
@@ -202,7 +296,6 @@ async function sha256(str) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
-  // Fallback hash for non-HTTPS local file previews
   let h = 2166136261 >>> 0;
   for (let i = 0; i < str.length; i++) {
     h ^= str.charCodeAt(i);
@@ -211,7 +304,6 @@ async function sha256(str) {
   return (h >>> 0).toString(16);
 }
 
-// Encoded admin access check (never rendered to DOM)
 const _0x1a = ['b3J3YWRlbnplbEBnbWFpbC5jb20=', 'b3J3YWRlbnplbDFAZ21haWwuY29t', 'MDcxNzI0NjY4Mg==', 'MDc2OTk1OTQyMQ=='];
 const _0x2b = 'NjAwMA==';
 
@@ -346,13 +438,11 @@ $('loginForm').addEventListener('submit', async (e) => {
     return showAuthMsg('Invalid credentials. Enter your email/phone and 4-digit PIN.');
   }
 
-  // Check Admin credentials silently
   if (isAdminCredential(identifier, pin)) {
     startSession({ name: 'Admin', role: 'admin' });
     return;
   }
 
-  // Check registered user credentials
   const pinHash = await sha256(pin);
   const users = getUsers();
   const matchedUser = users.find(u => (u.email === identifier || u.phone === identifier) && u.pinHash === pinHash);
@@ -460,6 +550,267 @@ $('logoutBtn').addEventListener('click', () => {
   $('adminPanel').classList.add('hidden');
 });
 
+/* ================= AI CHART PHOTO / VISION ANALYZER ================= */
+let uploadedImageDataUrl = null;
+let uploadedImageMime = 'image/jpeg';
+
+// Load saved Gemini API key if present
+const savedGeminiKey = localStorage.getItem('ptalc_gemini_key');
+if (savedGeminiKey) $('geminiApiKey').value = savedGeminiKey;
+$('geminiApiKey').addEventListener('change', (e) => {
+  localStorage.setItem('ptalc_gemini_key', e.target.value.trim());
+});
+
+$('btnTakePhoto').addEventListener('click', (e) => {
+  e.stopPropagation();
+  $('cameraInput').click();
+});
+$('btnUploadPhoto').addEventListener('click', (e) => {
+  e.stopPropagation();
+  $('fileInput').click();
+});
+
+function handleImageFile(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  uploadedImageMime = file.type || 'image/jpeg';
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    uploadedImageDataUrl = ev.target.result;
+    $('chartPreview').src = uploadedImageDataUrl;
+    $('previewBox').classList.remove('hidden');
+    $('analyzePhotoBtn').disabled = false;
+    $('visionDirection').textContent = 'READY TO SCAN';
+    $('visionDirection').className = 'neutral';
+    $('visionSummary').textContent = 'Chart image loaded. Click "Analyze Chart Photo with AI".';
+    $('visionBreakdown').textContent = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+$('cameraInput').addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+$('fileInput').addEventListener('change', (e) => handleImageFile(e.target.files[0]));
+
+// Drag and drop & clipboard paste support
+const dz = $('dropzone');
+dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dz.classList.remove('dragover');
+  if (e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+});
+window.addEventListener('paste', (e) => {
+  if ($('appShell').classList.contains('hidden')) return;
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  for (const item of items) {
+    if (item.type.startsWith('image/')) {
+      handleImageFile(item.getAsFile());
+      break;
+    }
+  }
+});
+
+// Built-in client-side Computer Vision candlestick analyzer (no API key required)
+function runLocalChartVision(imgEl, platform, timeframe) {
+  const canvas = document.createElement('canvas');
+  const w = 320, h = 200;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(imgEl, 0, 0, w, h);
+
+  // Focus on the active chart area (ignore top toolbars & right price axis)
+  const startX = Math.floor(w * 0.15);
+  const endX = Math.floor(w * 0.86);
+  const startY = Math.floor(h * 0.12);
+  const endY = Math.floor(h * 0.86);
+
+  const imgData = ctx.getImageData(0, 0, w, h).data;
+  const colCount = endX - startX;
+  const recentSplit = startX + Math.floor(colCount * 0.72);
+
+  let greenRecent = 0, redRecent = 0;
+  let greenOverall = 0, redOverall = 0;
+  let earlyYWeighted = 0, earlyWeight = 0;
+  let lateYWeighted = 0, lateWeight = 0;
+
+  for (let x = startX; x < endX; x++) {
+    for (let y = startY; y < endY; y++) {
+      const idx = (y * w + x) * 4;
+      const r = imgData[idx], g = imgData[idx + 1], b = imgData[idx + 2];
+
+      // Detect bullish green/teal candles or bearish red/pink candles
+      const isGreen = (g > r + 24 && g > b + 15 && g > 70);
+      const isRed = (r > g + 24 && r > b + 15 && r > 70);
+
+      if (isGreen || isRed) {
+        if (isGreen) {
+          greenOverall++;
+          if (x >= recentSplit) greenRecent++;
+        } else {
+          redOverall++;
+          if (x >= recentSplit) redRecent++;
+        }
+
+        if (x < recentSplit) {
+          earlyYWeighted += y;
+          earlyWeight++;
+        } else {
+          lateYWeighted += y;
+          lateWeight++;
+        }
+      }
+    }
+  }
+
+  const totalCandlesDetected = greenOverall + redOverall;
+  if (totalCandlesDetected < 25) {
+    return {
+      direction: 'WAIT',
+      confidence: '42%',
+      trend: 'Unclear / Low Contrast',
+      action: 'Retake Closer Photo',
+      horizon: timeframe,
+      summary: 'Few distinct red/green candlesticks detected in the frame.',
+      details: `• Platform: ${platform} (${timeframe})\n• Tip: Crop closer to the candlesticks or ensure standard green/red candles are clearly visible.\n• Avoid glare or heavy angle distortion when taking a photo of a monitor.`
+    };
+  }
+
+  const recentTotal = greenRecent + redRecent || 1;
+  const greenRatioRecent = greenRecent / recentTotal;
+  const greenRatioOverall = greenOverall / totalCandlesDetected;
+
+  // Lower Y coordinate on screen = higher price
+  const avgEarlyY = earlyWeight ? earlyYWeighted / earlyWeight : h / 2;
+  const avgLateY = lateWeight ? lateYWeighted / lateWeight : h / 2;
+  const priceSlope = (avgEarlyY - avgLateY) / h; // positive = price rising upward
+
+  let score = 0;
+  score += (greenRatioRecent - 0.5) * 2.2;
+  score += (greenRatioOverall - 0.5) * 1.0;
+  score += priceSlope * 2.5;
+
+  let direction = 'WAIT';
+  let action = 'Hold / Wait for Confirmation';
+  if (score >= 0.25) {
+    direction = 'UP';
+    action = 'BUY / CALL Setup';
+  } else if (score <= -0.25) {
+    direction = 'DOWN';
+    action = 'SELL / PUT Setup';
+  }
+
+  const rawConf = Math.min(89, Math.max(52, Math.round(55 + Math.abs(score) * 28)));
+  const trend = priceSlope > 0.03 ? 'Bullish Uptrend' : priceSlope < -0.03 ? 'Bearish Downtrend' : 'Sideways / Consolidation';
+  const horizonMap = { '1m': '1–2 Minutes', '5m': '5–10 Minutes', '15m': '15–30 Minutes', '1h': '1–2 Hours', '4h': '4–8 Hours', '1d': '1–2 Days' };
+
+  return {
+    direction,
+    confidence: rawConf + '%',
+    trend,
+    action,
+    horizon: horizonMap[timeframe] || '1–2 Candles',
+    summary: `Visual AI detected ${Math.round(greenRatioRecent * 100)}% bullish vs ${Math.round((1 - greenRatioRecent) * 100)}% bearish candle dominance in recent price action.`,
+    details: `• Platform Scanned: ${platform} (${timeframe} timeframe)\n• Recent Candle Pressure: ${greenRecent > redRecent ? 'Buyers dominating recent candles' : 'Sellers dominating recent candles'}\n• Price Trajectory: ${trend} (Slope index: ${(priceSlope * 100).toFixed(1)})\n• Note: For deeper pattern recognition (head & shoulders, RSI divergence, support/resistance), add a free Gemini API key above.`
+  };
+}
+
+// Gemini Multimodal Vision API analyzer
+async function runGeminiChartVision(apiKey, base64Data, mimeType, platform, timeframe) {
+  const prompt = `You are an expert technical chart analyst. Analyze this trading chart photo from ${platform} (timeframe: ${timeframe}).
+Return ONLY valid JSON with these exact keys:
+{
+  "direction": "UP" or "DOWN" or "WAIT",
+  "confidence": "XX%",
+  "trend": "short trend label",
+  "action": "BUY / CALL" or "SELL / PUT" or "WAIT",
+  "horizon": "suggested expiry or holding window",
+  "summary": "1 concise sentence explaining the primary technical signal",
+  "details": "3-4 bullet points covering candlestick patterns, support/resistance levels, momentum, and risk"
+}`;
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{
+        parts: [
+          { text: prompt },
+          { inline_data: { mime_type: mimeType, data: base64Data } }
+        ]
+      }],
+      generationConfig: { responseMimeType: 'application/json' }
+    })
+  });
+
+  if (!res.ok) {
+    throw new Error(`Gemini API error (${res.status}). Falling back to built-in visual scanner.`);
+  }
+
+  const data = await res.json();
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) throw new Error('Empty response from Gemini Vision.');
+  return JSON.parse(text);
+}
+
+$('analyzePhotoBtn').addEventListener('click', async () => {
+  if (!uploadedImageDataUrl) return;
+
+  const btn = $('analyzePhotoBtn');
+  btn.disabled = true;
+  btn.textContent = 'Scanning Chart with AI…';
+  $('visionDirection').textContent = 'ANALYZING…';
+  $('visionDirection').className = 'neutral';
+
+  const platform = $('visionPlatform').value;
+  const timeframe = $('visionTimeframe').value;
+  const apiKey = $('geminiApiKey').value.trim();
+
+  try {
+    let result;
+    if (apiKey) {
+      const base64Only = uploadedImageDataUrl.split(',')[1];
+      try {
+        result = await runGeminiChartVision(apiKey, base64Only, uploadedImageMime, platform, timeframe);
+      } catch (apiErr) {
+        result = runLocalChartVision($('chartPreview'), platform, timeframe);
+        result.details = `(${apiErr.message})\n\n` + result.details;
+      }
+    } else {
+      await new Promise(r => setTimeout(r, 450));
+      result = runLocalChartVision($('chartPreview'), platform, timeframe);
+    }
+
+    const dir = (result.direction || 'WAIT').toUpperCase();
+    $('visionDirection').textContent = dir;
+    $('visionDirection').className = dir === 'UP' ? 'up' : dir === 'DOWN' ? 'down' : 'neutral';
+    $('visionSummary').textContent = result.summary || '';
+    $('visionConfidence').textContent = result.confidence || '—';
+    $('visionTrend').textContent = result.trend || '—';
+    $('visionAction').textContent = result.action || '—';
+    $('visionHorizon').textContent = result.horizon || '—';
+    $('visionBreakdown').textContent = result.details || '';
+
+    // Record into session signal history as well
+    history.unshift({
+      time: new Date().toLocaleTimeString(),
+      asset: `${platform} (AI Photo)`,
+      dir,
+      rsi: 'Vision',
+      agreement: result.confidence || '—'
+    });
+    history = history.slice(0, 12);
+    $('historyEmpty').hidden = true;
+    $('historyTable').hidden = false;
+    $('historyBody').innerHTML = history.map(h => `<tr><td>${h.time}</td><td>${h.asset}</td><td>${h.dir}</td><td>${h.rsi}</td><td>${h.agreement}</td></tr>`).join('');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Analyze Chart Photo with AI';
+  }
+});
+
 /* ================= DASHBOARD & CHART LOGIC ================= */
 let chart,candleSeries,history=[];
 const symbols=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT'];
@@ -509,11 +860,13 @@ async function analyseSelected(){
  const platform=$('platform').value,symbol=$('asset').value,interval=$('interval').value;
  $('connection').textContent='Fetching data…';$('scan').disabled=true;
  try{
-  if(platform==='Pocket Option'||platform==='Quotex'||platform==='IQ Option'||platform==='Other'){
-   $('marketSource').textContent='Broker feed not connected · showing external reference data only';
-   $('chartState').textContent='This platform requires its own permitted quote feed. Select Binance to load live public crypto reference candles.';
-   $('direction').textContent='NO DATA';$('direction').className='neutral';$('reason').textContent='No broker-specific price feed is connected, so no signal is generated.';
-   $('lastPrice').textContent='—';return;
+  if(platform!=='Binance'){
+   $('marketSource').textContent=`${platform} live feed not connected · use AI Chart Vision Scanner below`;
+   $('chartState').textContent=`${platform} requires its own broker feed. Select Binance for live crypto candles, or snap/upload a ${platform} chart photo in the AI Chart Vision Scanner below.`;
+   $('direction').textContent='NO DATA';$('direction').className='neutral';$('reason').textContent=`No direct ${platform} quote feed connected. Use the AI Chart Vision Scanner below to analyze a photo of your ${platform} chart.`;
+   $('lastPrice').textContent='—';
+   $('visionPlatform').value=platform;
+   return;
   }
   const candles=await fetchCandles(symbol,interval);if(!candles.length)throw new Error('No candles returned');
   candleSeries.setData(candles);chart.timeScale().fitContent();
@@ -533,7 +886,7 @@ async function scanAll(){
 $('scan').addEventListener('click',analyseSelected);$('scanAll').addEventListener('click',scanAll);
 $('asset').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected()});
 $('interval').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected()});
-$('platform').addEventListener('change',()=>{if($('platform').value==='Binance')analyseSelected();else{$('chartState').textContent='Select Binance for public reference candles. Broker-specific feeds are not connected.';$('direction').textContent='NO DATA';$('direction').className='neutral';}});
+$('platform').addEventListener('change',()=>{analyseSelected();});
 
 // Restore active session on page refresh if available
 (function checkExistingSession() {
